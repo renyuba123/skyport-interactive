@@ -995,3 +995,241 @@ body:has(#explorer:not([hidden])){overflow:hidden}
 @media(prefers-reduced-motion:reduce){.explore-panel-inner *{transition:none!important}}
 
 .xp-view-go[hidden]{display:none!important}
+
+/* Adaptive node analysis floats above the scene; glass appearance is separate. */
+@media(min-width:761px){
+ #explorer .ex-app{--floating-panel-width:clamp(292px,26vw,382px)}
+ #explorer .ex-app[data-panel="open"]{--panel-w:0px}
+ #explorer .ex-layout{grid-template-columns:var(--drawer-w) minmax(0,1fr) 0px}
+ #explorer .ex-stage{grid-column:2}
+ #explorer .ex-panel-slot{position:absolute;left:calc(100% - var(--floating-panel-width) - 27px);top:50%;width:var(--floating-panel-width);height:min(78%,750px);min-height:0;padding:0;transform:translateY(-50%);border-radius:24px;overflow:visible;z-index:5;transition:opacity .23s ease,transform .28s ease}
+ #explorer .ex-app[data-panel-side="left"] .ex-panel-slot{left:calc(var(--drawer-w) + 27px)}
+ #explorer .ex-analysis-panel{width:100%;height:100%;min-width:0;transform:none!important}
+ #explorer .ex-app[data-panel="closed"] .ex-panel-slot{transform:translateY(-48%) scale(.985);opacity:0;pointer-events:none;visibility:hidden}
+ #explorer .ex-app[data-panel="open"] .ex-panel-slot{visibility:visible}
+ #explorer .ex-panel-content{height:100%}
+ #explorer .ex-app[data-panel="open"][data-panel-side="left"] .ex-stage-note{left:auto;right:24px;text-align:right}
+}
+@media(min-width:761px) and (prefers-reduced-motion:reduce){#explorer .ex-panel-slot{transition:none!important}}
+
+/* SKYPORT optical material study · A high frost / B clear glass / C hybrid (production).
+   No additional render pass or WebGL context. Large surfaces use ordinary compositor blur;
+   only the small floating dock receives a static, edge-only displacement map. */
+#explorer .ex-app{
+  --g-ease:cubic-bezier(.22,.82,.28,1.04);
+  --g-panel-rgb:249,248,244; --g-panel-alpha:.70; --g-panel-blur:24px;
+  --g-nav-rgb:250,248,242; --g-nav-alpha:.65; --g-nav-blur:22px;
+  --g-control-rgb:252,250,245; --g-control-alpha:.38; --g-control-blur:7px;
+  --g-rim:rgba(255,255,255,.87); --g-rim-dim:rgba(113,103,88,.16);
+  --g-top-glint:rgba(255,255,255,.37); --g-bottom-glint:rgba(255,255,255,.12);
+  --g-shadow:rgba(38,31,22,.15); --g-contact:rgba(38,31,22,.11);
+  --g-ink:#272823; --g-muted:#51554f; --g-accent:#a94424; --g-accent-bright:#ce5b34;
+  --g-inner:rgba(255,255,255,.34); --g-inner-active:rgba(255,255,255,.8); --g-hairline:rgba(49,46,41,.13);
+  --g-track:rgba(82,77,64,.09); --g-hover:rgba(255,255,255,.42);
+  --g-selected:rgba(255,254,250,.69); --g-selected-border:rgba(255,255,255,.67);
+  --g-chip:rgba(252,250,242,.69); --g-chip-hover:rgba(255,253,246,.93);
+  --g-lens:none;
+}
+#explorer .ex-app[data-glass-variant="a"]{
+  --g-panel-alpha:.86; --g-panel-blur:34px; --g-nav-alpha:.79; --g-nav-blur:30px;
+  --g-control-alpha:.76; --g-control-blur:20px; --g-top-glint:rgba(255,255,255,.31);
+  --g-rim:rgba(255,255,255,.78); --g-bottom-glint:rgba(255,255,255,.1)
+}
+#explorer .ex-app[data-glass-variant="b"]{
+  --g-panel-alpha:.48; --g-panel-blur:15px; --g-nav-alpha:.42; --g-nav-blur:13px;
+  --g-control-alpha:.28; --g-control-blur:3px; --g-top-glint:rgba(255,255,255,.60);
+  --g-rim:rgba(255,255,255,.94); --g-bottom-glint:rgba(255,255,255,.25)
+}
+#explorer .ex-app[data-mode="real"][data-night="true"]{
+  --g-panel-rgb:32,40,50; --g-nav-rgb:27,34,43; --g-control-rgb:31,42,55;
+  --g-panel-alpha:.76; --g-nav-alpha:.77; --g-control-alpha:.46;
+  --g-top-glint:rgba(239,246,255,.15); --g-bottom-glint:rgba(166,198,231,.055);
+  --g-rim:rgba(226,237,250,.36); --g-rim-dim:rgba(6,12,23,.5);
+  --g-shadow:rgba(0,6,17,.36); --g-contact:rgba(0,8,18,.24);
+  --g-ink:#f3f2ed; --g-muted:#ced2d4; --g-accent:#ffc19e; --g-accent-bright:#ee8658;
+  --g-inner:rgba(238,242,249,.07); --g-inner-active:rgba(238,242,249,.14); --g-hairline:rgba(218,228,237,.15);
+  --g-track:rgba(10,17,27,.2); --g-hover:rgba(237,242,248,.10);
+  --g-selected:rgba(238,244,255,.18); --g-selected-border:rgba(244,248,255,.28);
+  --g-chip:rgba(32,43,58,.66); --g-chip-hover:rgba(63,77,92,.92)
+}
+#explorer .ex-app[data-mode="real"][data-night="true"][data-glass-variant="a"]{
+  --g-panel-alpha:.91; --g-nav-alpha:.85; --g-control-alpha:.79
+}
+#explorer .ex-app[data-mode="real"][data-night="true"][data-glass-variant="b"]{
+  --g-panel-alpha:.51; --g-nav-alpha:.50; --g-control-alpha:.34; --g-top-glint:rgba(239,246,255,.22)
+}
+/* Layer construction: transmitted environment + diffuse medium + directional inner glint,
+   lower-rim separation, ambient/near shadows; no white full-coverage plastic sheet. */
+#explorer .ex-app .ex-mast{
+  color:var(--g-ink); background:linear-gradient(155deg,var(--g-top-glint),transparent 50%),rgba(var(--g-nav-rgb),var(--g-nav-alpha));
+  border-bottom:1px solid var(--g-rim-dim);
+  box-shadow:inset 0 1px 0 var(--g-rim),0 2px 10px rgba(33,29,22,.035);
+  backdrop-filter:blur(var(--g-nav-blur)) saturate(128%); -webkit-backdrop-filter:blur(var(--g-nav-blur)) saturate(128%);
+  transition:background-color .26s ease,color .23s ease,border-color .23s ease
+}
+#explorer .ex-app .ex-brand,#explorer .ex-app .ex-icon-button{color:var(--g-ink)}
+#explorer .ex-app .ex-brand small,#explorer .ex-app .ex-eye-brow{color:var(--g-muted)}
+#explorer .ex-app .ex-icon-button:hover{background:var(--g-hover);color:var(--g-ink)}
+#explorer .ex-app .ex-icon-button[aria-pressed="true"],#explorer .ex-app .ex-icon-button.is-active{
+  color:var(--g-accent);background:rgba(223,98,56,.12)
+}
+#explorer .ex-app .ex-icon-button:focus-visible,#explorer .ex-app .ex-segment button:focus-visible{
+  outline:2px solid var(--g-accent-bright);outline-offset:2px
+}
+#explorer .ex-app .ex-guide-start{color:#fffdf8;background:#2d302c;box-shadow:inset 0 1px 1px #ffffff19,0 2px 6px #1b1a1420}
+#explorer .ex-app .ex-guide-start:hover,#explorer .ex-app .ex-guide-start.is-active{color:white;background:#bf522d}
+#explorer .ex-app :is(.ex-drawer,.ex-analysis-panel,.ex-board-dialog){
+  color:var(--g-ink);border:1px solid var(--g-rim);border-bottom-color:var(--g-rim-dim);
+  box-shadow:inset 0 1px 1px var(--g-rim),inset 1px 0 1px var(--g-bottom-glint),inset 0 -1px 0 var(--g-bottom-glint),0 16px 40px var(--g-shadow),0 3px 9px var(--g-contact);
+  background:linear-gradient(145deg,var(--g-top-glint),transparent 30%,transparent 72%,var(--g-bottom-glint)),rgba(var(--g-panel-rgb),var(--g-panel-alpha))!important;
+  -webkit-backdrop-filter:blur(var(--g-panel-blur)) saturate(133%);backdrop-filter:blur(var(--g-panel-blur)) saturate(133%);
+}
+#explorer .ex-app .ex-drawer{
+  background:linear-gradient(150deg,var(--g-top-glint),transparent 40%,transparent 70%,var(--g-bottom-glint)),rgba(var(--g-nav-rgb),var(--g-nav-alpha))!important;
+  -webkit-backdrop-filter:blur(var(--g-nav-blur)) saturate(131%);backdrop-filter:blur(var(--g-nav-blur)) saturate(131%)
+}
+#explorer .ex-app .ex-eyebrow{color:var(--g-accent)}
+#explorer .ex-app .ex-navgroup header small,#explorer .ex-app .ex-row-text small,#explorer .ex-app .ex-archive-intro p,#explorer .ex-app .ex-board-card i{color:var(--g-muted)}
+#explorer .ex-app .ex-node-row,#explorer .ex-app .ex-board-card{color:var(--g-ink)}
+#explorer .ex-app .ex-node-row:hover{background:var(--g-hover)}
+#explorer .ex-app .ex-node-row[aria-current="true"]{background:rgba(223,98,56,.13);color:var(--g-accent)}
+#explorer .ex-app .ex-row-id{color:var(--g-accent);background:var(--g-inner);border-color:var(--g-hairline)}
+#explorer .ex-app .ex-board-card{background:var(--g-inner);border-color:var(--g-hairline)}
+#explorer .ex-app .ex-board-card:hover{background:var(--g-inner-active)}
+#explorer .ex-app .ex-board-card small,#explorer .ex-app .ex-archive-link{color:var(--g-accent)}
+/* Thin controls over the actual 3D canvas. Segments remain in mast: no extra blur of the toolbar inside it. */
+#explorer .ex-app :is(.ex-dock,.ex-guidebar){
+  background:linear-gradient(148deg,var(--g-top-glint),transparent 38%,transparent 58%,var(--g-bottom-glint)),rgba(var(--g-control-rgb),var(--g-control-alpha))!important;
+  border:1px solid var(--g-rim);border-bottom-color:var(--g-rim-dim);color:var(--g-ink);
+  box-shadow:inset 0 1px 1px var(--g-rim),inset 1px 0 1px var(--g-bottom-glint),0 12px 25px var(--g-shadow),0 2px 6px var(--g-contact);
+  backdrop-filter:blur(var(--g-control-blur)) saturate(141%);-webkit-backdrop-filter:blur(var(--g-control-blur)) saturate(141%);
+}
+#explorer .ex-app .ex-dock>i{background:var(--g-hairline)}
+#explorer .ex-app .ex-guidebar small{color:var(--g-muted)}
+#explorer .ex-app .ex-guidebar>button{color:var(--g-accent);background:rgba(223,98,56,.13)}
+#explorer .ex-app .ex-guide-progress{background:var(--g-hairline)}
+/* Two-choice selector with a single sliding glass puck. The buttons remain ordinary
+   semantic controls (aria-pressed source of truth); a single pseudo element is animated. */
+#explorer .ex-app :is(.ex-segment,.ex-drawer-tabs){
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:relative;isolation:isolate;
+  background:var(--g-track);border-color:var(--g-hairline);box-shadow:inset 0 1px 3px rgba(48,42,33,.10);
+}
+#explorer .ex-app :is(.ex-segment,.ex-drawer-tabs)::before{
+  content:"";position:absolute;z-index:0;pointer-events:none;left:3px;top:3px;bottom:3px;width:calc((100% - 9px)/2);
+  transform:translateX(0);border-radius:10px;box-sizing:border-box;
+  background:linear-gradient(135deg,var(--g-top-glint),transparent 50%),var(--g-selected);
+  border:1px solid var(--g-selected-border);box-shadow:0 2px 7px rgba(38,28,20,.11),inset 0 1px 0 var(--g-rim);
+  transition:transform .32s var(--g-ease),background-color .23s ease;
+}
+#explorer .ex-app :is(.ex-segment,.ex-drawer-tabs):has(>button:nth-child(2)[aria-pressed="true"])::before{transform:translateX(calc(100% + 3px))}
+#explorer .ex-app :is(.ex-segment,.ex-drawer-tabs)>button{
+  position:relative;z-index:1;justify-content:center;background:transparent;box-shadow:none;color:var(--g-muted);
+  transition:color .2s,background-color .18s,scale .23s var(--g-ease)
+}
+#explorer .ex-app :is(.ex-segment,.ex-drawer-tabs)>button[aria-pressed="true"]{color:var(--g-ink);box-shadow:none;background:transparent}
+#explorer .ex-app :is(.ex-segment,.ex-drawer-tabs)>button[aria-pressed="true"] .i{color:var(--g-accent-bright)}
+#explorer .ex-app :is(.ex-segment,.ex-drawer-tabs)>button:hover:not([aria-pressed="true"]){color:var(--g-ink);background:var(--g-hover)}
+#explorer .ex-app :is(.ex-segment,.ex-drawer-tabs)>button:active{scale:.965}
+#explorer .ex-app .ex-light-segment:not([hidden]){animation:ex-glass-light-in .28s var(--g-ease) both}
+#explorer .ex-app .ex-light-segment[hidden]{display:none!important}
+@keyframes ex-glass-light-in{0%{opacity:0;transform:translateX(-6px) scale(.93)}100%{opacity:1;transform:translateX(0) scale(1)}}
+/* Marker tier: intentionally no per-marker filter. The polished low-alpha material lets
+   terrain colors through; a single active orange signal carries the wayfinding hierarchy. */
+#explorer .ex-app .sp-explore-layer :is(.home-model-pins,.sp-real-pins)>button{
+  background:linear-gradient(145deg,var(--g-top-glint),transparent 51%),var(--g-chip);color:var(--g-accent);
+  border-color:rgba(208,116,74,.58);box-shadow:inset 0 1px 0 var(--g-rim),0 2px 5px var(--g-contact);
+  transition:scale .22s var(--g-ease),background-color .18s,color .18s,box-shadow .18s;
+}
+#explorer .ex-app .sp-explore-layer :is(.home-model-pins,.sp-real-pins)>button:hover,#explorer .ex-app .sp-explore-layer :is(.home-model-pins,.sp-real-pins)>button:focus-visible{
+  scale:1.115;background:var(--g-chip-hover);color:var(--g-accent);box-shadow:0 3px 10px var(--g-shadow),inset 0 1px 0 var(--g-rim)
+}
+#explorer .ex-app .sp-explore-layer :is(.home-model-pins,.sp-real-pins)>button.is-active{
+  background:linear-gradient(140deg,#f58f5f,#d6532e 65%,#c64827);color:white;border-color:#facba5;
+  box-shadow:inset 0 1px 1px #ffffff90,0 3px 8px #82452955;scale:1.08
+}
+#explorer .ex-app .sp-explore-layer :is(.home-model-pins,.sp-real-pins)>button:active{scale:.95}
+/* Compensate appearance on the actual day/night 3D layers and retain data legibility. */
+#explorer .ex-app[data-mode="real"] :is(.ex-scene-title,.ex-stage-note){
+ background:rgba(var(--g-control-rgb),.74);border-color:var(--g-rim);color:var(--g-ink)
+}
+#explorer .ex-app[data-mode="real"] .ex-stage-caption{background:rgba(var(--g-control-rgb),.72);color:var(--g-muted)}
+#explorer .ex-app[data-mode="real"] .ex-stage-caption small{color:var(--g-muted)}
+#explorer .ex-app[data-mode="real"][data-night="true"] :is(.ex-scene-title,.ex-stage-note,.ex-stage-caption){background:rgba(var(--g-control-rgb),.71);color:var(--g-ink)}
+#explorer .ex-app[data-mode="real"][data-night="true"] .ex-load{background:rgba(var(--g-panel-rgb),.94);color:var(--g-ink)}
+#explorer .ex-app[data-mode="real"][data-night="true"] .ex-load small{color:var(--g-muted)}
+#explorer .ex-app .ex-icon-button{transition:background-color .2s,color .18s,transform .24s var(--g-ease),box-shadow .22s}
+#explorer .ex-app .ex-icon-button:active{transform:scale(.955)}
+#explorer .sp-explore-layer:not([hidden]){animation:ex-glass-view-in .26s cubic-bezier(.2,.7,.26,1) both}
+@keyframes ex-glass-view-in{from{opacity:.61}to{opacity:1}}
+/* Node panel content: one coherent data surface, restrained separators and no repeated
+   translucent-card-over-translucent-card look. Night mode keeps text and analytic legends readable. */
+#explorer .ex-app .explore-panel-inner{
+ --xp-ink:var(--g-ink);--xp-dim:var(--g-muted);--xp-accent:var(--g-accent);
+ --xp-line:var(--g-hairline);--xp-fill:var(--g-inner);color:var(--g-ink)
+}
+#explorer .ex-app .explore-panel-inner :is(.xp-intro,.xp-note,.xp-route-length,.xp-bridge-height small,.xp-secondary-photo figcaption,.xp-tower-levels button small,.xp-tower-levels button .i,.xp-tower-detail p,.xp-tower-detail strong small,.xp-video-controls output,.xp-market-top small,.xp-ramp,.xp-heat-value,.xp-plant-top strong small,.xp-plant-picked em,.xp-plant-picked>div>span>span,.xp-light-detail p,.xp-cut-label){color:var(--g-muted)}
+#explorer .ex-app .explore-panel-inner :is(.xp-tower-detail>div>span,.xp-plant-top strong,.xp-season-main b){color:var(--g-ink)}
+#explorer .ex-app .explore-panel-inner :is(.xp-tower-detail,.xp-metrics>div,.xp-market-data,.xp-light-detail,.xp-season-main,.xp-plant-picked){
+ background:var(--g-inner);border-color:var(--g-hairline);box-shadow:inset 0 1px 0 var(--g-bottom-glint)
+}
+#explorer .ex-app .explore-panel-inner :is(.xp-pill,.xp-link,.xp-close,.xp-tower-levels>button,.xp-route-list button,.xp-facts-list,.xp-light-layers button,.xp-plant-chips button,.xp-market-play,.xp-row>button){
+ border-color:var(--g-hairline)!important;background:var(--g-inner)!important
+}
+#explorer .ex-app .explore-panel-inner :is(.xp-pill,.xp-link,.xp-close,.xp-tower-levels>button,.xp-route-list button,.xp-light-layers button,.xp-plant-chips button,.xp-market-play,.xp-row>button):hover:not(:disabled){
+ background:var(--g-inner-active)!important;color:var(--g-accent);border-color:var(--g-accent)!important
+}
+#explorer .ex-app .explore-panel-inner :is(.xp-pill,.xp-tower-levels>button,.xp-light-layers button,.xp-plant-chips button).is-active{
+ background:rgba(227,105,60,.15)!important;color:var(--g-accent)!important;border-color:rgba(226,119,75,.48)!important
+}
+#explorer .ex-app .explore-panel-inner :is(.xp-pill,.xp-link,.xp-close,.xp-tower-levels>button,.xp-route-list button,.xp-light-layers button,.xp-plant-chips button,.xp-market-play,.xp-row>button,.xp-primary){
+ transition:background-color .18s,color .18s,border-color .18s,scale .23s var(--g-ease)
+}
+#explorer .ex-app .explore-panel-inner :is(.xp-pill,.xp-link,.xp-close,.xp-tower-levels>button,.xp-route-list button,.xp-light-layers button,.xp-plant-chips button,.xp-market-play,.xp-row>button,.xp-primary):active:not(:disabled){scale:.98}
+#explorer .ex-app .explore-panel-inner .xp-close{box-shadow:inset 0 1px 0 var(--g-rim),0 2px 5px var(--g-contact)}
+#explorer .ex-app .explore-panel-inner .xp-primary{
+ color:white!important;background:#2f312d!important;border-color:#2f312d!important;box-shadow:inset 0 1px 0 #ffffff20,0 2px 6px rgba(20,21,20,.12)
+}
+#explorer .ex-app[data-mode="real"][data-night="true"] .explore-panel-inner .xp-primary{color:#262723!important;background:#f4e6d8!important;border-color:#f4e6d8!important}
+#explorer .ex-app .explore-panel-inner .xp-primary:hover:not(:disabled){color:white!important;background:#c25935!important;border-color:#c25935!important}
+#explorer .ex-app .explore-panel-inner .xp-market-top select{color:var(--g-ink);background:rgba(var(--g-panel-rgb),.95);border-color:var(--g-hairline)}
+#explorer .ex-app .explore-panel-inner :is(.xp-tabs,.xp-segment){
+ position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(var(--xp-count,2),minmax(0,1fr));gap:3px;
+ --xp-count:2;--xp-pos:0;background:var(--g-track);border:1px solid var(--g-hairline);padding:3px
+}
+#explorer .ex-app .explore-panel-inner :is(.xp-tabs,.xp-segment):has(>.xp-pill:nth-child(3)){--xp-count:3}
+#explorer .ex-app .explore-panel-inner :is(.xp-tabs,.xp-segment):has(>.xp-pill:nth-child(2).is-active){--xp-pos:1}
+#explorer .ex-app .explore-panel-inner :is(.xp-tabs,.xp-segment):has(>.xp-pill:nth-child(3).is-active){--xp-pos:2}
+#explorer .ex-app .explore-panel-inner :is(.xp-tabs,.xp-segment)::before{
+ content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px - (var(--xp-count) - 1)*3px)/var(--xp-count));
+ transform:translateX(calc(var(--xp-pos)*(100% + 3px)));border-radius:7px;pointer-events:none;
+ background:linear-gradient(145deg,var(--g-top-glint),transparent 60%),var(--g-selected);
+ border:1px solid var(--g-selected-border);box-shadow:inset 0 1px 0 var(--g-rim),0 1px 5px var(--g-contact);box-sizing:border-box;
+ transition:transform .28s var(--g-ease)
+}
+#explorer .ex-app .explore-panel-inner :is(.xp-tabs,.xp-segment)>.xp-pill{position:relative;z-index:1;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--g-muted)!important}
+#explorer .ex-app .explore-panel-inner :is(.xp-tabs,.xp-segment)>.xp-pill.is-active{background:transparent!important;box-shadow:none!important;color:var(--g-accent)!important}
+#explorer .ex-app[data-mode="real"][data-night="true"] .ex-board-dialog :is(header,footer){background:#2b3541;color:#efede7;border-color:#ffffff24}
+#explorer .ex-app[data-mode="real"][data-night="true"] .ex-board-dialog :is(header a,footer button){background:#ffffff15;color:#efede7;border-color:#ffffff24}
+/* Graceful fallbacks and accessibility. Only the small dock is optically displaced;
+   do not run an SVG filter over panels, text or model markers. */
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){
+ #explorer .ex-app:not([data-glass-variant="a"]):not([data-glass-optics="off"]) .ex-dock{
+  backdrop-filter:blur(var(--g-control-blur)) saturate(141%) url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzODQiIGhlaWdodD0iNTYiPjxmaWx0ZXIgaWQ9InJpbSIgeD0iMCUiIHk9IjAlIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBjb2xvci1pbnRlcnBvbGF0aW9uLWZpbHRlcnM9InNSR0IiPjxmZUltYWdlIGhyZWY9ImRhdGE6aW1hZ2UvcG5nO2Jhc2U2NCxpVkJPUncwS0dnb0FBQUFOU1VoRVVnQUFBWUFBQUFBNENBSUFBQUI3UzdoRUFBQUpkRWxFUVZSNDJ1M2NiU3pWL3gvSGNUZjl6dFJDYm9pbGRaUnVITEd3am9rdUZwMHRsWXQvaEM3R0dCRkxMc3AyNkJsblU0Z214R3BNaGVpdlZOcE9hU1V5eDZnUk55aW5wVG01SVVlVCtidjVIL3RaL1g2Ly9sM2UvTDhmZTk0OHR6NDNYanNYbisreDRJZWxiaVpqRTFsdTVHd0VWMG1TcE0vbGJpVGZqY0pObEd6KzhWSEI0cnV2aUZVVDUwYkNCbzRwU1YzTlNVZXlWNEVrU2RJWDVhM2luQ01scXlsVFVybUJ5MjVjVWYvZUFFWDZFT0ZPbEF1SG5ZaXhKMkVsS2Raa0xFZTdEQ1JKa3I1SXQ0ekM1WlJhVTdtU2FudXVPbEhuUW9NNzlUNC9QMEQ3L1FsV3M4K1ZJQ1doRG9UYmNXZ0ZzVlljVTVCdWlkWVNKRW1TdmtoblNaRWxaUXF1V0hGdEJZMTJORHZRb3VTT0s3ZlYzUFQvNFFIYTY0OUdqYjhyQVVvMER1eXhJOVNheU9YRVdKR29JRTJCVmdGL1NKSWtmVTZuNEx5Q0NnWFZWdFF2cDltYWUzYm9IWGlvcE0wVnZacTcvajh3UUJvTjIzM3dkV2ZMZXZ5YzJHR1B4bzRnV3c3WUVHMURvZzFwTm1odFFaSWs2WXQwdHB5M29jS0dHaHR1Mk5CaWk5Nk94L1owT1BGc1BaM3VQUEZCci9ubUFQbnZ4V2M3WGw1NHFQQjBSdTNFVmtkMk9SRGtRSVFqTWF0SldrUDZXclJLa0NSSitpS2RrcUsxbEsraGVqVU5qclE0OE1DQnA0NFluT2h6NXJtS1hpKzZ0dE8yOTM4TWtQOSsxQnJjZlZGNW9GTGg1b0tYTTM1S05Pc0kyY0JCRlhIdXBIaVN1WmxzYjVBa1NmcWlQRzhLTmxQcXlXVjNycXU0dFFIOU9qcVU5RG96NE1LUWlpRVArbjB4YUdqYi83VUJVZ2ZqNnMvNkxUaDc0dUsyc0VGZUtyYTVzZHVEY0c5aXRwRVV3SWxBc29MSkNZVi9TWklrZlM0M2xQeGdpZ01wRDZCNkc0M2UzUGVnM1kxZTFjTDZqTGd4NnNtckxRejZZd2oreHdENVJPSzZEMlVBVG40NHFYSDJRdVdGV28yL0x5RTdPUkpJWWhnbmpwQVZUM1l5cDQ5RHFpUkowdWZPSENjdm1meDRpbzlRRVVadElMZDIwdWFMUWMyUUY2TmVqS2taODhNWXdPQSt1aUwvT2tEdUVTaURjTkJndndQSHJTajljTnVHcnorQmdVU0ZjVFNhOUdTMHB4QkNpRy9UbmFJb21VdlIxSVhSR2tpblB3UGJNUG94dnBXSkhaZzBHSVBvai9oaWdOU3h1RVRoRUlyZEh1dzBPT3hpblFhUDNld01JU3lLK0hneTArVlVoUkEvb1NDZHFuaWFvbmdVd3ZQZHZOWmcyc1draHNrOW1FSVppY0lRdXpSQWJuRTRIY1l1SE90UWJJTndDR0pEQ043aEJCNGgraWpwbVhLWVFvaWZWcFJKelZGYWo5QWR6bkFJcGlDbWdwZ09aVEtjc2NNTXhDME4wSVlFN0dOWWNZamxrZGdjd0RFQzFVRzJ4UkNXU0xLODl4RkMvS3FMNlRRbDBoN0QwRUhHSXpBZllDYVNqNGVZaUdFNFlYR0FOcWVpUE1iS0JLeGlzWXJCSnByVk1iakhFWkRFa1JPYzBzb1pDaUYrMFZrdHRTZDRtRVIvSE85aU1FY3pHOE5zTEI4U01CNmpKeFdMVFJtc1RzVTZCY1V4RkluWUpMSW1DYzhVQWs4UW55VUhLSVQ0TFZWWnRKNmdMNFczU1pnVG1VdGs3aGpUS2J4TDVVVUdGbTVaT0o1a2VRYVc2U2pTc0VsamJUcWJNd25PSWpsYlRrOEk4WHVmd3JLNW5VVlBKbS9TTWFjeGw4WjhPak1aako5a0lBdUxqVG1zeW1hWkZrc3RDaTIyV3BSYXZMTUp6ZUg0YVRrOUljUnZ1WENhNWh5NnN6RnFtZEl5cDJWZXl5Y3Q3N041bVlPRjYrTGZDUzFiZktUK2o4WEh5cFNMVjZ2L3RYaTlTQWdoZmtjSi9CdTZ3UWhUOEIrWWgwL3dIZ2FSQVJKQ3lBQUpJV1NBWklDRUVESkFRZ2daSUNHRWtBRVNRc2dBQ1NHRURKQVFRZ1pJQ0NGa2dJUVFNa0JDQ0NFREpJU1FBUkpDeUFESkFBa2haSUNFRURKQU1rQkNDQmtnSVlRTWtBeVFFRUlHU0FqeGZ6VkFHM05abGNjeUhaWTZGRHBzZFNoMWVPY1Jtc3Z4TTNKNlFvamZjdUVNemJsMDUySFVNYVZqVHNlOGprODYzdWZ4TWhjTHQzd2N6N0c4RU1zaUZPZXhPYy9hSWpZWEVKeFBjcDZjbmhEaXQxek00M1krUFFXOEtjSjhucm56ekJjeFU4ajRPUWJ5c2RoVXlPb1NyRXRSbEtHb3dLYUNOZVY0bGhKWVRIeStuSjRRNHJkVTVkTmFURjhwYjhzeFZ6Qlh3VndaMDZXOEsrRkZJUmFiUzFDV3NiSVNxeXRZVldOVHcrcHEzQzhUVU02UllrN3A1QUNGRUwvb3JJN2FZaDZXMDMrWmQ5V1lhNWl0WnZZS0h5b3hsdEZUZ2dXd29STDdhbFpjWTNrOU5qZHdiRUIxblczVmhGV1FYQ1JuS0lUNDFjOWZSVFJWMEY3TjBIWEdHekRmWUthZWo5ZVlxR2E0Y3VFRkN3UGtkaG1ucTlnMVl0Mk1iUXNPTFd5NGhYY2pnYlZFWHlLOVFJNVJDUEhUaWdxb3VVUnJMZDJORE4vQzFNSlVDOVBOVERZeWRwV0J5MHNEcEw2Q1N4ME96ZGpkdzA2UHd3UFc2Zkc0ejg1YmhOVVJYMFdtdkE4U1F2eU1naUtxcW1pcTQ5RXRudC9udFI3VEF5YjFUTjdEMU14SUhZWXJTd01FdURlZ2JNRkJqLzFqSEoraTdNQ3RIZDgyQWx1SmF1Sm9EZWtYMFo2VlV4VkNmSWZ1TEVVWHVWUkRYUk90clhTMk1kQ09zWVB4cDB3OHhxVEgyRUovdzU4di9uT0FmT3B4dllQeUlVNGRPQmx3N2tYVmk5cUFmeWNoanpqU1NtSVRKMnJKcWlMN0lxY3ZMTjR1a2lSSld1ck1CZkl1a2w5RmNTMFZUZFMyY3VzUmJaMFlEQXoxTXRyTG1JR3hEb3dQR2J4RFYvMWZCMmpoZzlodFhOdFkvd3puUGx3R1VBM2hOY1MyQVhZL0o3eWJtSGFTSG5LaWxhemI1RFF2M20yVUpFbGFLcmVaL05zVXQxTCtrT3AyR3J1NS81ejJBWHFIR0JwaVpJRFJQbDQ5WTdBTncrM1BiNWMrRDVEL1RkUjYzRHRSUFY5WUg3Y1J2RWJ4TTZKNVRjZ3dCNGVJNnllbGo4d2VzcnNYYjFaTGtpUXRsZGROUVErbGZWenU1L29RdDRiUnY2YkRTTzhvQXlNTEd6VDBuUDVPREhyYWJuNXRnQlkyNkM0K1QvRHF4V01JejFIVVkyd2RaNWVKSUJNUjQ4UzhJK2t0NlcvUUdoZWY2NUFrU1ZwS1o2VG9EZVZ2cVg1SHd6Z3RKaDZZZURxT1lZeStVWjRQMGR0TDF4UGE3djdsQ3lPTHYzMkJwTkd6dlF2ZmZyYTh3bStNSFJOb0pnbWE0b0NaYURPSlp0TE1hS2NXbnlxVEpFbGFTamZGZVRNVlptck0zRERUTW9WK2tzY1RkSXp4N0JXZC9UenBRcS8vK3pmV0Z2LzhFbnR2R3hvRC9vTUVHTkdZMkROSjZEU1JNOFRNa2poSDJoemF1Y1ZuV2lWSmtwYlN6WEYram9vNXFtZXBuNkY1bW51VDZFMDhOTkkyaU43QTNiYXYvR1JtOGRVZjB2YTNFV3hnM3lCQlJrSk5oRTl5NkNPeHN4eWJJMzBlN2Z6aUUvV1NKRWxMNmVZcG1xZHNqaXV6WFB0STR5VE5KbHFNM0Jua3RvR2JiVi8vemQ3aUc3L25SM1lSMFUvVUNJZkhpSmtnNFFNcDAyVE1vUDIwK0g4ZWtpUkpTK2srVVRoRDZUU1ZINmllNE9vWWRTTTA5RlBmOWExTFF4YmZ2VllVYXlCdWdJUmhqaGxKZmNmSmNiTGZMLzZia0NSSjBsSjU3emszVHNrN3lveFVEbk41Z0N1Rzc5OWF0UGp4QzQ2cFBXUzhJR3VBbkplTC8yVW1TWkswVk81TDhnY29mRUZKejA5Y20vNHZtWWtIWS95STBxa0FBQUFBU1VWT1JLNUNZSUk9IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiB4PSIwJSIgeT0iMCUiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHJlc3VsdD0icmVmcmFjdGlvbiIvPjxmZURpc3BsYWNlbWVudE1hcCBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJyZWZyYWN0aW9uIiBzY2FsZT0iNyIgeENoYW5uZWxTZWxlY3Rvcj0iUiIgeUNoYW5uZWxTZWxlY3Rvcj0iRyIvPjwvZmlsdGVyPjwvc3ZnPg==#rim");
+ }
+}
+@media(prefers-reduced-transparency:reduce){
+ #explorer .ex-app{--g-panel-alpha:.99;--g-nav-alpha:.99;--g-control-alpha:.97;--g-panel-blur:0px;--g-nav-blur:0px;--g-control-blur:0px}
+ #explorer .ex-app .ex-dock,#explorer .ex-app .ex-analysis-panel,#explorer .ex-app .ex-drawer{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+ #explorer .ex-app{--g-panel-alpha:.96;--g-nav-alpha:.96;--g-control-alpha:.93}
+}
+@media(max-width:760px){
+ #explorer .ex-app{--g-panel-alpha:.93;--g-panel-blur:14px;--g-nav-alpha:.91;--g-nav-blur:14px;--g-control-alpha:.68;--g-control-blur:7px}
+ #explorer .ex-app[data-mode="real"][data-night="true"]{--g-panel-alpha:.94;--g-nav-alpha:.92;--g-control-alpha:.73}
+ #explorer .ex-app .ex-dock{backdrop-filter:blur(7px) saturate(132%)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #explorer .ex-app :is(.ex-segment,.ex-drawer-tabs,.xp-tabs,.xp-segment)::before{transition:none}
+ #explorer .ex-app .sp-explore-layer :is(.home-model-pins,.sp-real-pins)>button{transition:none}
+}
