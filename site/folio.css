@@ -289,6 +289,71 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--stock);margin:auto}d
 @media(max-width:680px){.mapview{height:calc(83vw + 88px)}.mapview #planGlass{top:55px}.route-tools{top:0;left:.7rem;right:.7rem;width:auto;max-width:none;box-shadow:none;background:#f8f7f2;border-bottom:1px solid #d9d6ce}.route-tools label{justify-content:flex-start;gap:12px}.route-tools select{flex:1;max-width:none}.route-status{font-size:11px}.north{top:62px}.map-peek{top:111px}}
 @media(max-width:680px){.chosen .mapview{height:calc(76vw + 88px)}}
 
+/* Home: the plan and the model are two equal, related design drawings. */
+.dual-home{--rail:clamp(190px,17.2vw,310px);--gap:clamp(19px,2.25vw,44px)}
+.dual-home .rail{gap:clamp(15px,2.0vh,30px)}
+.dual-home .intro h1{font-size:clamp(35px,3.4vw,76px)}
+.dual-home .intro h2{font-size:.94rem;letter-spacing:.025em}
+.dual-home .intro .lead{font-size:.91rem;line-height:1.75}
+.dual-home .intro .wide{display:none}
+.dual-home .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
+.dual-home .facts dd{font-size:clamp(19px,1.75vw,30px)}
+.dual-home .facts dt{font-size:.73rem}
+.dual-home .toc button{height:clamp(38px,5vh,63px);gap:.8em}
+.dual-home .toc b{font-size:.92rem}
+.home-dual{min-width:0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(14px,1.7vw,32px)}
+.home-plan-panel,.home-model-panel{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;min-width:0;min-height:0}
+.home-viewtitle{display:flex;align-items:end;justify-content:space-between;gap:8px;border-bottom:1px solid var(--ink);padding:0 0 10px}
+.home-viewtitle>span:first-child{display:flex;flex-direction:column;gap:2px}
+.home-viewtitle small{font-size:.65rem;color:var(--strong);letter-spacing:.135em}
+.home-viewtitle b{font-size:1.07rem;line-height:1.35;font-weight:700}
+.home-viewtitle button{color:var(--ash);font-size:.73rem;white-space:nowrap}
+.home-live{font-size:.65rem;color:#81766a;letter-spacing:.12em;display:flex;align-items:center;gap:.55em;white-space:nowrap}
+.home-live i{display:block;width:7px;height:7px;background:var(--tint);border-radius:50%;box-shadow:0 0 0 3px #e3653720}
+.home-plan-panel .mapview,.home-model-stage{border:1px solid #dedbd0;background:#f9f8f4;min-height:0;position:relative;overflow:hidden}
+.home-plan-panel .mapview{height:auto}
+.home-plan-panel #planGlass{top:74px;bottom:30px}
+.home-plan-panel .route-tools{top:0;left:0;right:0;width:auto;max-width:none;padding:7px 10px;box-shadow:none;background:#f8f7f2eb;border:0;border-bottom:1px solid #d9d6ce}
+.home-plan-panel .route-kicker{display:none}
+.home-plan-panel .route-tools label{margin:0;justify-content:flex-start;gap:10px;font-size:11px}
+.home-plan-panel .route-tools select{max-width:calc(100% - 64px);flex:1}
+.home-plan-panel .route-status{font-size:10px;margin:4px 0 0;white-space:normal}
+.home-plan-panel .north{top:86px;right:3%}
+.home-plan-panel .map-peek{width:min(260px,66%);top:76px}
+.home-plan-panel .mapcaption{bottom:2%;left:3%;gap:.65rem}
+.home-plan-panel .mapview>.tools{right:3%;bottom:2%}
+.home-viewfoot{display:flex;justify-content:space-between;align-items:center;gap:6px;border-top:1px solid var(--line);padding-top:9px;font-size:.72rem;color:var(--ash)}
+.home-viewfoot small{font-size:.59rem;color:#8b8071;white-space:nowrap;letter-spacing:.07em}
+.home-model-stage{isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#fff 0,#faf9f5 57%,#f2f0e9 100%)}
+.home-model-canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
+.home-model-canvas:active{cursor:grabbing}
+.home-model-pins,.home-model-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.home-leader{stroke:#6d6860;stroke-width:.8;opacity:.68}
+.home-leader-dot{fill:var(--tint);stroke:white;stroke-width:1.1}
+.home-model-pins button{position:absolute;top:0;left:0;width:28px;height:28px;border-radius:50%;background:#fdfcf7;pointer-events:auto;border:1px solid var(--strong);color:var(--strong);box-shadow:0 2px 5px #2923201d;z-index:2;transition:background .2s,color .2s}
+.home-model-pins button b{font-size:10px;letter-spacing:.01em}
+.home-model-pins button:is(:hover,:focus-visible){background:var(--strong);color:white;z-index:3}
+.home-model-pins button[data-home-node="01"]{background:var(--tint);color:white;border-color:var(--tint)}
+.home-axis-label{position:absolute;left:13px;top:13px;display:flex;gap:6px;align-items:baseline;pointer-events:none;color:#71695d}
+.home-axis-label b{font-size:.72rem;letter-spacing:.08em;color:var(--strong)}
+.home-axis-label span{font-size:.65rem}
+.home-model-legend{position:absolute;left:14px;bottom:17px;display:flex;flex-wrap:wrap;gap:12px;font-size:.66rem;color:#69665c;pointer-events:none}
+.home-model-legend span{display:flex;align-items:center;gap:5px}
+.home-model-legend i{width:12px;height:8px;border:1px solid #5f5c53;background:white}
+.home-model-legend i.orange-chip{background:var(--tint);border-color:var(--tint)}
+.home-model-tools{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;background:#fdfcf8;border:1px solid #ccc8bb}
+.home-model-tools button{width:34px;height:35px;color:#514c43}
+.home-model-tools button+button{border-top:1px solid #dcd7cc}
+.home-model-tools button:hover,.home-model-tools button[aria-pressed=true]{color:var(--strong);background:#f6eae1}
+.home-model-tools button svg{width:17px;height:17px}
+.home-model-loading{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:9px;background:#f8f7f2;color:var(--ash);pointer-events:none}
+.home-model-loading b{font-size:1.2rem;letter-spacing:.16em;color:var(--ink)}
+.home-model-loading small{font-size:.67rem}
+.home-model-panel.is-flying .home-model-tools,.home-model-panel.is-flying .home-model-legend{opacity:.2;pointer-events:none}
+@media(max-width:1180px) and (min-width:961px){.dual-home{--rail:180px;--gap:16px}.home-dual{gap:14px}.home-viewfoot small{display:none}.dual-home .facts{grid-template-columns:1fr}.dual-home .intro h1{font-size:35px}.home-model-legend{gap:7px;bottom:10px;left:8px}.home-model-legend span{font-size:9px}}
+@media(max-width:960px){.dual-home{height:auto;min-height:0;gap:18px}.home-dual{order:2;grid-template-columns:1fr;gap:24px;width:100%}.home-plan-panel,.home-model-panel{height:auto;grid-template-rows:auto minmax(0,1fr) auto;gap:8px}.home-plan-panel .mapview{height:min(76vw,620px);min-height:370px;margin:0}.home-model-stage{height:min(84vw,610px);min-height:360px}.dual-home .intro h1{font-size:clamp(44px,7.4vw,70px)}.dual-home .facts{display:flex}.dual-home .intro .lead{font-size:1rem}.home-model-pins button{width:26px;height:26px}.home-model-tools button{width:32px;height:32px}}
+@media(max-width:500px){.home-plan-panel .mapview{height:410px;min-height:0}.home-model-stage{height:370px;min-height:0}.home-viewtitle b{font-size:1.0rem}.home-viewfoot small{font-size:.54rem}.home-model-legend{flex-direction:column;gap:4px;bottom:12px}.home-model-tools{right:9px;bottom:9px}.home-model-pins button{width:23px;height:23px}.home-model-pins button b{font-size:9px}.home-plan-panel .route-tools label{margin:0}.home-plan-panel .map-peek{top:76px}}
+@media(min-width:961px){.home-model-pins button{width:23px;height:23px}.home-model-pins button b{font-size:9px}.home-model-pins button[data-home-node="01"]{width:25px;height:25px}.home-model-pins button:hover{width:27px;height:27px}}
 /* Live exhibition. Overlays are distinct from the original sheet and the matched photo reader. */
 #world{position:fixed;inset:0;overflow:hidden;isolation:isolate;background:#dbddd7;--safe:clamp(16px,2vw,42px);--paper:rgba(251,250,245,.958);--rim:0 2px 16px #0001;user-select:none}
 #stage3d,#marks{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
