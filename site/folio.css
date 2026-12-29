@@ -548,3 +548,21 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--stock);margin:auto}d
 .motion-scrub{width:100%;min-width:0;accent-color:var(--strong);cursor:pointer;margin:0}
 .market-motion:fullscreen{width:100vw;height:100vh;background:#f6f3ed;padding:2rem}
 .market-motion:fullscreen .market-video{object-fit:contain}
+
+/* Unified tower studio viewer: physical render, rotation and clipping in one surface */
+.tower-render-id{font-size:10px;font-weight:700;letter-spacing:.13em;color:#756c5d;display:flex;gap:8px;align-items:center}
+.tower-render-id i{width:7px;height:7px;border-radius:50%;background:#d9562b;box-shadow:0 0 0 3px #d9562b24}
+.tower-topic .tower-visual{background:radial-gradient(ellipse at 50% 48%,#fffefa 0%,#f4f1e9 68%,#e9e5da 100%)}
+.tower-topic .tower-visual canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.tower-topic .tower-visual canvas[hidden]{display:none!important}
+.tower-topic .tower-floor{background:linear-gradient(90deg,rgba(246,243,236,.94),rgba(246,243,236,.74) 88%,transparent)}
+.tower-topic .tower-level{padding:0;text-align:left}
+.tower-topic .tower-level.on b,.tower-topic .tower-level.on small{color:#c24d2d}
+.tower-cutcontrols{display:flex;align-items:center;gap:12px;padding:3px 0 0;min-width:0}
+.tower-cut-switch{border:1px solid #b9b4a8;min-width:88px;padding:6px 7px;font-size:11px;display:flex;align-items:center;justify-content:space-between;gap:5px;white-space:nowrap;background:#f7f3e9}
+.tower-cut-switch svg{width:13px;height:13px}.tower-cut-switch b{font-size:9px;letter-spacing:.06em;color:#777165}.tower-cut-switch.on{background:#ba482b;color:white;border-color:#ba482b}.tower-cut-switch.on b{color:white}
+.tower-cutcontrols .tower-cutrange{display:flex;flex:1;margin:0;gap:10px;padding:0;min-width:0}
+.tower-cutcontrols input:disabled{opacity:.3}
+.tower-cutcontrols .tower-cutrange span,.tower-cutcontrols .tower-cutrange output{white-space:nowrap;font-size:10px}
+.tower-cutcontrols .tower-cutrange input{min-width:0;flex:1}
+@media(max-width:680px){.tower-render-id{font-size:8px;letter-spacing:.03em}.tower-cutcontrols{gap:6px}.tower-cut-switch{min-width:73px;font-size:10px}.tower-cutcontrols .tower-cutrange{gap:5px}.tower-cutcontrols .tower-cutrange span{display:none}}
