@@ -1,0 +1,69 @@
+SKYPORT — asset credits for the interactive planting palette
+
+The following individual photos remain under their stated licenses. They
+were used in the planting study, resized and encoded to WebP; the three
+replacement photos are also cropped/colour graded in the preceding study.
+These licenses apply to the photo files/derivative photographs, not the
+unrelated landscape project. The source pages list the photo credits.
+
+site/img/topic-plant-p01.webp — Achillea millefolium, Petar Milošević
+CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+Source: https://plants.ces.ncsu.edu/plants/achillea-millefolium/
+
+site/img/topic-plant-p02.webp — Calamagrostis × acutiflora, F. D. Richard
+CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+Source: https://plants.ces.ncsu.edu/plants/calamagrostis-x-acutiflora/
+
+site/img/topic-plant-p03.webp — Iris tectorum, Jason Sturner
+CC BY 2.0 — https://creativecommons.org/licenses/by/2.0/
+Source: https://plants.ces.ncsu.edu/plants/iris-tectorum/
+
+site/img/topic-plant-p04.webp — Cotoneaster horizontalis, Leonora Enking
+CC BY-SA 2.0 — https://creativecommons.org/licenses/by-sa/2.0/
+Source: https://plants.ces.ncsu.edu/plants/cotoneaster-horizontalis/
+
+site/img/topic-plant-p05.webp — Echinacea purpurea, Cathy Dewitt
+CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+Source: https://plants.ces.ncsu.edu/plants/echinacea-purpurea/
+
+site/img/topic-plant-p06.webp — Helictotrichon sempervirens, Drew Avery
+CC BY 2.0 — https://creativecommons.org/licenses/by/2.0/
+Source: https://plants.ces.ncsu.edu/plants/helictotrichon-sempervirens/
+
+site/img/topic-plant-p07.webp — Lavandula angustifolia, Mats Hagwell
+CC BY 2.0 — https://creativecommons.org/licenses/by/2.0/
+Source: https://plants.ces.ncsu.edu/plants/lavandula-angustifolia/
+
+site/img/topic-plant-p08.webp — Sedum lineare, Cathy Dewitt
+CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+Source: https://plants.ces.ncsu.edu/plants/sedum-lineare/
+
+site/img/topic-plant-p09.webp — Rudbeckia fulgida, Lucy Bradley
+CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+Source: https://plants.ces.ncsu.edu/plants/rudbeckia-fulgida/
+
+site/img/topic-plant-p10.webp — Thymus serpyllum, Ghislain118
+CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
+Source: https://plants.ces.ncsu.edu/plants/thymus-serpyllum/
+
+Poly Haven: CC0 models and materials used in the landscape are credited
+to their respective authors; general license and asset library:
+https://polyhaven.com/license
+https://polyhaven.com/a/tree_small_02
+https://polyhaven.com/a/island_tree_02
+https://polyhaven.com/a/grass_medium_01
+https://polyhaven.com/a/flower_heliophila
+https://polyhaven.com/a/periwinkle_plant
+https://polyhaven.com/a/potted_plant_01
+https://polyhaven.com/a/potted_plant_04
+https://polyhaven.com/a/croissant
+https://polyhaven.com/a/hanging_industrial_lamp
+https://polyhaven.com/a/metal_trash_can
+https://polyhaven.com/a/modular_street_seating
+https://polyhaven.com/a/planter_box_02
+https://polyhaven.com/a/street_lamp_02
+
+Additional third-party assets retained under project owner's confirmed
+public-web distribution permissions. No general license to extract or
+redistribute those artists' assets independently is asserted by this site.
+See THIRD_PARTY_NOTICES.txt for bundled software license notices.
