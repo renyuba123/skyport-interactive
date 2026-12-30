@@ -1,0 +1,1 @@
+window.skyCyclesManifest={"version":"geometry-preview-12","packets":{},"disabled":true,"reason":"Fresh final geometry preview; Cycles will be rebaked after visual approval."};
