@@ -108,3 +108,7 @@ body.loading footer{visibility:hidden}
 .elevation.west b{border-left:0;border-right:2px solid var(--accent)}
 .elevation.west i:after{left:auto;right:-4px}
 @media(max-width:700px){.elevation i{width:18px}.elevation{font-size:10px}}
+
+#actions .model-cta{color:#dc6335;font-weight:600;white-space:nowrap}
+@media(max-width:700px){#actions{right:var(--edge);flex-wrap:wrap;row-gap:4px}#actions a,#actions button{white-space:nowrap}.ending #copy{bottom:215px}}
+@media(max-width:700px) and (max-height:520px){.ending #copy{bottom:151px}}
