@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="../">
+<title>天空渡口 · SKYPORT | 开场预览</title>
+<link rel="icon" href="site/mark.svg">
+<link rel="stylesheet" href="OpeningPreview/opening.css?v=cycles-final-14">
+</head>
+<body>
+<main id="story">
+  <div id="stage">
+    <canvas id="stage3d" aria-label="天空渡口实时三维场景"></canvas>
+    <div id="shade"></div>
+    <div id="targets" aria-hidden="true"></div>
+    <div id="loading" role="status">
+      <div class="loading-title">SKYPORT</div>
+      <span>正在载入场地</span><span id="percent">0%</span>
+      <div class="track"><i id="loading-fill"></i></div>
+      <p id="error"></p>
+    </div>
+    <header>
+      <a class="brand" href="index.html#/explore"><img src="site/mark.svg" alt="" width="28" height="29"><strong>SKYPORT</strong></a>
+      <a class="skip" href="index.html#/explore">跳过开场 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    </header>
+    <article id="copy">
+      <div class="kicker"><span id="chapter-no"></span><span id="tag"></span></div>
+      <h1 id="title"></h1>
+      <p id="subtitle"></p>
+    </article>
+    <div id="actions">
+      <a href="index.html#/plan">阅读展板 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <a href="index.html#/3d/a">从花园开始漫游 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <button id="replay">重播</button>
+    </div>
+    <footer>
+      <button id="prev" aria-label="上一段"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+      <div class="progress"><div class="track"><i id="progress-fill"></i></div>
+        <input type="range" id="seek" min="0" max="1000" value="0" aria-label="开场进度">
+      </div>
+      <button id="next" aria-label="下一段"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20m-7-7 7 7-7 7"/></svg></button>
+      <span id="prompt">滚动探索</span>
+    </footer>
+  </div>
+</main>
+<script src="OpeningPreview/opening.bundle.js?v=cycles-final-14"></script>
+</body>
+</html>
