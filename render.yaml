@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: skyport-interactive-mirror
+    runtime: static
+    branch: render-mirror
+    autoDeployTrigger: "off"
+    buildCommand: mkdir -p dist && cp -a index.html site OpeningPreview ASSET_CREDITS.txt THIRD_PARTY_NOTICES.txt dist/
+    staticPublishPath: ./dist
+    headers:
+      - path: /site/data/*
+        name: Cache-Control
+        value: public, max-age=86400
+      - path: /site/gi/*
+        name: Cache-Control
+        value: public, max-age=86400
