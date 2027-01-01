@@ -19,7 +19,7 @@ SKYPORT reimagines Qingdao's former Sifang Locomotive Works as a connected publi
 
 Blender / Cycles · Three.js / WebGL · JavaScript, HTML & CSS · GitHub Pages.
 
-This is the unified desktop and mobile edition. The former [mobile acceptance preview](https://renyuba123.github.io/skyport-mobile-preview/) is retained as a historical test link; no separate mobile installation is required. New updates belong to this repository.
+This is the unified desktop and mobile edition. No separate mobile installation or repository is required. All updates are maintained here.
 
 ## Credits
 
